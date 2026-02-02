@@ -14,11 +14,25 @@ function createGrid(size){
         const square = document.createElement('div');
         square.classList.add('square');
 
+        //initial opacity
+        let currentOpacity = 0;
+        square.style.opacity = currentOpacity;
+
         square.style.width = `${squareSize}px`;
         square.style.height = `${squareSize}px`;
 
         square.addEventListener('mouseover', () => {
-            square.classList.add('hovered');
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+
+
+            square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+            if (currentOpacity < 1){
+                currentOpacity += 0.1;
+                square.style.opacity = currentOpacity;
+            }
         });
 
         container.appendChild(square);

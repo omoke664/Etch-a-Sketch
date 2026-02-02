@@ -9,9 +9,8 @@
 .square{
     box-sizing:border-box;
     border:1px solid #eee;
+    background-color:black;
     flex-shrink:0;
+    flex-grow:1;
 }
 
-.hovered{
-    background-color:#333;
-}
